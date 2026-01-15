@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SJF #2: Heroes Comeback - Desa Ninja Shinobi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;700&family=Shojumaru&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-red: #b90e0a; /* Merah Jepang Gelap */
+            --dark-bg: #111111;
+            --card-bg: #1a1a1a;
+            --text-gold: #ffd700;
+            --text-white: #f0f0f0;
+            --ninja-accent: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Saira Condensed', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Shojumaru', cursive; /* Font gaya Jepang */
+            text-transform: uppercase;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            text-shadow: 1px 1px var(--text-gold);
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1516280440614-6697288d5d38?q=80&w=1470&auto=format&fit=crop'); /* Placeholder image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            border-bottom: 5px solid var(--primary-red);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--primary-red);
+            text-shadow: 2px 2px 0 #fff;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: var(--text-white);
+            margin-bottom: 20px;
+            font-family: 'Saira Condensed', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .btn-cta {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%); /* Efek potongan Ninja */
+            transition: transform 0.3s;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.1);
+            background-color: #d61c18;
+        }
+
+        /* --- COUNTDOWN --- */
+        .countdown-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+        .time-box {
+            background: rgba(255, 0, 0, 0.2);
+            padding: 10px 20px;
+            border: 1px solid var(--primary-red);
+            border-radius: 5px;
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary-red);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--text-gold);
+            margin: 10px auto;
+        }
+
+        /* --- CONCEPT SECTION (Immersive) --- */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .concept-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-left: 5px solid var(--primary-red);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .highlight-text {
+            color: var(--text-gold);
+            font-weight: bold;
+        }
+
+        /* --- SPECS & GUEST --- */
+        .specs-container {
+            background: #222;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .specs-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .spec-item {
+            background: #000;
+            padding: 15px;
+            border: 1px solid #333;
+            min-width: 200px;
+        }
+
+        /* --- COMPETITIONS --- */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .comp-card {
+            background: linear-gradient(45deg, var(--card-bg), #2a2a2a);
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #444;
+            transition: 0.3s;
+        }
+
+        .comp-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+
+        .comp-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text-gold);
+        }
+
+        /* --- TENANT & COMMUNITY --- */
+        .tenant-section {
+            background-color: var(--primary-red);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .tenant-section .section-title {
+            color: white;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* Simplified for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SJF #2</div>
+        <div class="nav-links">
+            <a href="#home">Beranda</a>
+            <a href="#concept">Konsep</a>
+            <a href="#activities">Kompetisi</a>
+            <a href="#location">Lokasi</a>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <h1>Solo Japanese Festival #2</h1>
+        <h2>HEROES COMEBACK</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 10px;">15 Februari 2026 | Lokananta Bloc, Surakarta</p>
+        
+        <div class="countdown-container" id="countdown">
+            </div>
+
+        <a href="#location" class="btn-cta">Dapatkan Tiket Masuk</a>
+    </header>
+
+    <section id="concept">
+        <h2 class="section-title">Dunia Immersive: Desa Ninja Shinobi</h2>
+        <div class="concept-grid">
+            <div class="concept-card">
+                <h3>Jadilah Warga Desa</h3>
+                <p>Kami tidak hanya menyediakan tempat. Kami membangun dunia sementara. Anda bukan sekadar pengunjung, Anda adalah bagian dari <span class="highlight-text">Desa Ninja Shinobi</span>.</p>
+                <br>
+                <p>Ikuti partisipasi aktif dengan sistem <strong>"Kartu Misi Warga Desa Shinobi"</strong>. Selesaikan misi, berinteraksi dengan komunitas, dan menangkan <span class="highlight-text">Doorprize Jutaan Rupiah!</span></p>
+            </div>
+            <div class="concept-card" style="border-left-color: var(--text-gold);">
+                <h3>Spesifikasi Event Konser</h3>
+                <ul style="list-style: none; padding: 10px 0;">
+                    <li>🔥 Panggung Besar 8x6 Meter</li>
+                    <li>🔥 Videotron 6x2 Meter</li>
+                    <li>🔥 Sound System 10.000 Watt</li>
+                    <li>🔥 Lighting Konser Spektakuler</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="guest">
+        <h2 class="section-title">Lineup & Aktifitas</h2>
+        
+        <div class="specs-container">
+            <h3 style="color: var(--text-gold); margin-bottom: 15px;">GUEST STARS DARI 5 KOTA BESAR</h3>
+            <p style="font-size: 1.2rem;">SOLO • JOGJA • SEMARANG • SURABAYA • JAKARTA</p>
+        </div>
+
+        <div class="concept-grid">
+            <div style="flex: 1;">
+                <h3>Wibu Dolanan</h3>
+                <p>Mari seru-seruan bareng bernostalgia dengan permainan tradisional dalam balutan jejepangan!</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Gobak Sodor</li>
+                    <li>Tarik Tambang</li>
+                    <li>Dan masih banyak lagi...</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="activities">
+        <h2 class="section-title">Daftar Kompetisi</h2>
+        <div class="comp-grid">
+            <div class="comp-card">
+                <div class="comp-icon">🎸</div>
+                <h3>Band Competition</h3>
+                <p>Tunjukkan aksi panggung terbaikmu.</p>
+            </div>
+            <div class="comp-card">
+                <div class="comp-icon">📱</div>
+                <h3>Mobile Legends</h3>
+                <p>Turnamen MLBB Offline.</p>
+            </div>
+            <div class="comp-card">
+                <div class="comp-icon">👺</div>
+                <h3>Cosplay Competition</h3>
+                <p>Tampil megah menggunakan Videotron Background!</p>
+            </div>
+            <div class="comp-card">
+                <div class="comp-icon">🚶</div>
+                <h3>Coswalk</h3>
+                <p>Runway untuk para cosplayer.</p>
+            </div>
+            <div class="comp-card">
+                <div class="comp-icon">📸</div>
+                <h3>Photography</h3>
+                <p>Abadikan momen terbaik festival.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tenants" class="tenant-section">
+        <h2 class="section-title">Market & Community</h2>
+        <p style="font-size: 1.3rem;">Puluhan Tenant Makanan & Merchandise Siap Memanjakanmu!</p>
+        <br>
+        <div style="background: rgba(0,0,0,0.3); padding: 20px; display: inline-block; border-radius: 10px; border: 2px dashed #fff;">
+            <h3>PARTNER KOMUNITAS</h3>
+            <p>Mendapatkan <strong>FREE TENANT</strong> Space</p>
+            <p style="font-size: 0.9rem;">Daftarkan komunitasmu sekarang!</p>
+        </div>
+    </section>
+
+    <section id="location" style="text-align: center;">
+        <h2 class="section-title">Lokasi Acara</h2>
+        <h3>LOKANANTA BLOC, SURAKARTA</h3>
+        <p>15 Februari 2026</p>
+        <div style="width: 100%; height: 300px; background: #333; margin-top: 20px; display: flex; align-items: center; justify-content: center;">
+            <p>[Google Maps Embed Area]</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Solo Japanese Festival #2. All Rights Reserved.</p>
+        <p>Desa Ninja Shinobi - Heroes Comeback</p>
+    </footer>
+
+    <script>
+        // Set tanggal acara (15 Februari 2026)
+        const eventDate = new Date("Feb 15, 2026 09:00:00").getTime();
+
+        const countdownFunction = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            // Kalkulasi waktu
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            // Tampilkan hasil
+            document.getElementById("countdown").innerHTML = `
+                <div class="time-box">${days} Hari</div>
+                <div class="time-box">${hours} Jam</div>
+                <div class="time-box">${minutes} Menit</div>
+            `;
+
+            // Jika waktu habis
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("countdown").innerHTML = "ACARA SEDANG BERLANGSUNG!";
+            }
+        }, 1000);
+
+        // Simple interactive alert for Mission Card
+        const missionInfo = () => {
+            alert("Siapkan dirimu! Ambil Kartu Misi di gerbang masuk, selesaikan tantangan dari warga desa, dan menangkan doorprize!");
+        }
+    </script>
+</body>
+</html>
